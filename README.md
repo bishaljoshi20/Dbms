@@ -1,36 +1,33 @@
--- Simple DBMS Schema for Student Management System
+# 💾 DBMS Project – Student Management System
 
-CREATE DATABASE StudentDB;
+## 📖 Overview
+This project demonstrates core Database Management System (DBMS) concepts using SQL and Python.
 
-USE StudentDB;
+## 🧠 Concepts Covered
+- Database Design
+- ER Model
+- Normalization (up to 3NF)
+- Primary & Foreign Keys
+- Joins
+- CRUD Operations
 
-CREATE TABLE Students (
-    student_id INT PRIMARY KEY,
-    name VARCHAR(50),
-    age INT,
-    department VARCHAR(50)
-);
+## 🗂 Database Schema
+- Students
+- Courses
+- Enrollments
 
-CREATE TABLE Courses (
-    course_id INT PRIMARY KEY,
-    course_name VARCHAR(50),
-    credits INT
-);
+## 🔗 Relationships
+- One student can enroll in multiple courses
+- One course can have multiple students
 
-CREATE TABLE Enrollments (
-    enrollment_id INT PRIMARY KEY,
-    student_id INT,
-    course_id INT,
-    FOREIGN KEY (student_id) REFERENCES Students(student_id),
-    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
-);
+## ⚙️ Technologies Used
+- SQL (SQLite/MySQL)
+- Python (sqlite3)
+- Git & GitHub
 
--- Insert Sample Data
-INSERT INTO Students VALUES (1, 'Bishal', 21, 'Computer Engineering');
-INSERT INTO Courses VALUES (101, 'DBMS', 3);
-
--- Query Example
-SELECT s.name, c.course_name
-FROM Students s
-JOIN Enrollments e ON s.student_id = e.student_id
-JOIN Courses c ON e.course_id = c.course_id;
+## ▶️ How to Run
+1. Run `schema.sql`
+2. Run `queries.sql`
+3. Run Python file:
+```bash
+python app.py
